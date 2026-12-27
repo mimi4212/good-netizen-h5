@@ -2,8 +2,10 @@
 
 面向「网创梦工厂」赛道的手机端 H5：竖屏翻页叙事 + 答题闯关 + 结果称号。纯 HTML/CSS/JS，无依赖、无构建。
 
-- 在线访问：https://mimi4212.github.io/good-netizen-h5/
+- 在线访问（国内镜像，推荐提交用）：https://nosy-llama-d1g49y10r5de65be6-1583203142.tcloudbaseapp.com
+- 在线访问（GitHub Pages）：https://mimi4212.github.io/good-netizen-h5/
 - 仓库地址：https://github.com/mimi4212/good-netizen-h5
+- 国内镜像托管：腾讯云 CloudBase 静态网站托管，环境 nosy-llama-d1g49y10r5de65be6
 
 ## 目录结构
 
@@ -22,13 +24,12 @@ good-netizen-h5/
 - 或在目录内起静态服务：`npx serve .`
 - 手机预览：浏览器开发者工具切手机模式；或手机与电脑同一局域网，访问 `http://电脑IP:端口`
 
-## 部署上线
+## 部署与更新
 
-提交要求填**网络链接**，需要先上线，任意静态托管均可：
+当前已上线两处，内容相同：
 
-- GitHub Pages / Cloudflare Pages / Vercel：上传整个目录
-- 阿里云 OSS / 腾讯云 COS 静态网站托管
-- 学校服务器：把整个目录丢进 nginx 静态目录
+- 国内镜像（提交推荐用）：腾讯云 CloudBase 静态网站托管，环境 `nosy-llama-d1g49y10r5de65be6`。更新：控制台 → 静态网站托管 → 文件管理，上传改动的文件覆盖即可
+- GitHub Pages：`git push` 到 `main` 分支后自动重新构建
 
 上线后确认手机微信内能正常打开、能上下滑动翻页。
 
