@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#04121a">
+<title>争做校园好网民 · 互动答题</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="h5" id="h5">
+  <div class="progress" aria-hidden="true"><span class="progress-bar" id="progressBar"></span></div>
+
+  <main class="deck" id="deck">
+
+    <!-- 封面 -->
+    <section class="screen screen-cover" id="screenCover">
+      <div class="cover-glow" aria-hidden="true"></div>
+      <p class="pill reveal" style="--i:0">网创梦工厂 · 互动 H5</p>
+      <div class="emblem reveal" style="--i:1" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="gradMain" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3ee6b0"/>
+              <stop offset="1" stop-color="#38bdf8"/>
+            </linearGradient>
+            <radialGradient id="gradGlow" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#3ee6b0" stop-opacity=".32"/>
+              <stop offset="1" stop-color="#3ee6b0" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="100" cy="100" r="98" fill="url(#gradGlow)"/>
+          <g class="orbit">
+            <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1" stroke-dasharray="3 9"/>
+            <circle cx="100" cy="12" r="4" fill="#3ee6b0"/>
+            <circle cx="188" cy="100" r="3" fill="#38bdf8"/>
+            <circle cx="100" cy="188" r="2.5" fill="#3ee6b0" opacity=".7"/>
+          </g>
+          <circle cx="100" cy="100" r="72" fill="rgba(62,230,176,.06)" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+          <path d="M100 40 L150 58 V100 C150 132 128 156 100 166 C72 156 50 132 50 100 V58 Z" fill="rgba(62,230,176,.1)" stroke="url(#gradMain)" stroke-width="3.5" stroke-linejoin="round"/>
+          <path class="check" d="M76 102 L93 119 L126 84" fill="none" stroke="url(#gradMain)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h1 class="cover-title reveal" style="--i:2">争做校园好网民</h1>
+      <p class="cover-sub reveal" style="--i:3">汇聚网络正能量 · 答题闯关</p>
+      <p class="cover-meta reveal" style="--i:4"><span>6 道题</span><i></i><span>约 2 分钟</span><i></i><span>附解析</span></p>
+      <button class="btn btn-primary reveal" style="--i:5" id="startBtn" type="button">开始闯关</button>
+      <div class="swipe-hint reveal" style="--i:6" aria-hidden="true">
+        <span>上滑翻页</span>
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </section>
+
+    <!-- 序章 -->
+    <section class="screen screen-intro" id="screenIntro">
+      <p class="kicker reveal" style="--i:0">序 · 认识我们的网络空间</p>
+      <h2 class="h2 reveal" style="--i:1">网络空间，也是我们的校园</h2>
+      <p class="lead reveal" style="--i:2">每一次转发、每一句评论、每一次点击，都在塑造我们共同的网络家园。</p>
+      <ul class="principles">
+        <li class="principle reveal" style="--i:3">
+          <span class="p-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 3.5V16H6a2 2 0 0 1-2-2z"/><path d="M8.5 9h7M8.5 12h4.5"/></svg>
+          </span>
+          <div>
+            <h3>文明上网</h3>
+            <p>好好说话，不跟风起哄，不参与网络欺凌</p>
+          </div>
+        </li>
+        <li class="principle reveal" style="--i:4">
+          <span class="p-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8-7 10-4.1-2-7-5.6-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+          </span>
+          <div>
+            <h3>安全上网</h3>
+            <p>守住验证码、密码和个人信息</p>
+          </div>
+        </li>
+        <li class="principle reveal" style="--i:5">
+          <span class="p-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 2-2h11v16H7a2 2 0 0 0-2 2z"/><path d="M9 8h6M9 12h6"/></svg>
+          </span>
+          <div>
+            <h3>依法上网</h3>
+            <p>网络不是法外之地，守法用网</p>
+          </div>
+        </li>
+      </ul>
+      <div class="swipe-hint reveal" style="--i:6" aria-hidden="true">
+        <span>上滑开始答题</span>
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </section>
+
+    <!-- 答题屏由 js/app.js 注入 -->
+
+    <!-- 结果 -->
+    <section class="screen screen-result" id="screenResult">
+      <p class="kicker reveal" style="--i:0">闯关完成</p>
+      <div class="score-ring reveal" style="--i:1">
+        <svg viewBox="0 0 140 140" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3ee6b0"/>
+              <stop offset="1" stop-color="#38bdf8"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-track" cx="70" cy="70" r="58"/>
+          <circle class="ring-fill" id="ringFill" cx="70" cy="70" r="58"/>
+        </svg>
+        <div class="score-text">
+          <strong id="scoreNum">0</strong>
+          <span>答对题数</span>
+        </div>
+      </div>
+      <h2 class="result-title reveal" style="--i:2" id="resultTitle"></h2>
+      <p class="result-desc reveal" style="--i:3" id="resultDesc"></p>
+      <div class="result-actions reveal" style="--i:4">
+        <button class="btn btn-primary" id="retryBtn" type="button">再测一次</button>
+      </div>
+      <p class="result-tip reveal" style="--i:5">截图分享给同学，一起做校园好网民</p>
+    </section>
+
+  </main>
+</div>
+<script src="js/questions.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
