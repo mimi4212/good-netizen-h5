@@ -2,6 +2,9 @@
 
 面向「网创梦工厂」赛道的手机端 H5：竖屏翻页叙事 + 答题闯关 + 结果称号。纯 HTML/CSS/JS，无依赖、无构建。
 
+- 在线访问：https://mimi4212.github.io/good-netizen-h5/
+- 仓库地址：https://github.com/mimi4212/good-netizen-h5
+
 ## 目录结构
 
 ```
