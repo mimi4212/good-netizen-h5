@@ -69,6 +69,8 @@
   function go(name) {
     var target = screens[name];
     if (!target || name === state.screen) return;
+    resetTilt();
+    resetMagnet();
     stopCall();
     if (screens[state.screen]) screens[state.screen].classList.remove('is-active');
     state.screen = name;
@@ -548,6 +550,117 @@
     var muted = Sound.toggle();
     soundBtn.setAttribute('aria-pressed', muted ? 'false' : 'true');
     soundBtn.setAttribute('aria-label', muted ? '开启音效' : '关闭音效');
+  });
+
+  /* ================= 鼠标与触控细节 ================= */
+  var h5 = document.getElementById('h5');
+  var finePointer = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+  var TILT_SEL = '.choice, .channel, .check, .ai-card, .perm, .principle';
+  var tiltEl = null;
+  var magnetEl = null;
+  var pointer = { x: 0, y: 0, target: null, dirty: false };
+
+  $all(TILT_SEL, stage).forEach(function (el) { el.classList.add('tilt'); });
+
+  function resetTilt() {
+    if (!tiltEl) return;
+    tiltEl.classList.remove('is-tilting');
+    tiltEl.style.removeProperty('--rx');
+    tiltEl.style.removeProperty('--ry');
+    tiltEl.style.removeProperty('--px');
+    tiltEl.style.removeProperty('--py');
+    tiltEl = null;
+  }
+
+  function resetMagnet() {
+    if (!magnetEl) return;
+    magnetEl.classList.remove('is-magnet');
+    magnetEl.style.removeProperty('--tx');
+    magnetEl.style.removeProperty('--ty');
+    magnetEl = null;
+  }
+
+  function isLocked(card) {
+    if (card.matches && card.matches(':disabled')) return true;
+    if (card.classList.contains('is-done')) return true;
+    var sw = card.classList.contains('perm') ? card.querySelector('.switch') : null;
+    return !!(sw && sw.disabled);
+  }
+
+  function applyPointer() {
+    pointer.dirty = false;
+    var rect = h5.getBoundingClientRect();
+    h5.style.setProperty('--mx', (pointer.x - rect.left) + 'px');
+    h5.style.setProperty('--my', (pointer.y - rect.top) + 'px');
+
+    var t = pointer.target;
+    if (!t || !t.closest) { resetTilt(); resetMagnet(); return; }
+
+    /* 卡片聚光灯 + 轻微倾斜 */
+    var card = t.closest(TILT_SEL);
+    if (card && !isLocked(card)) {
+      if (card !== tiltEl) { resetTilt(); tiltEl = card; }
+      var r = card.getBoundingClientRect();
+      var px = Math.max(0, Math.min(1, (pointer.x - r.left) / r.width));
+      var py = Math.max(0, Math.min(1, (pointer.y - r.top) / r.height));
+      card.classList.add('is-tilting');
+      card.style.setProperty('--px', (px * 100).toFixed(1) + '%');
+      card.style.setProperty('--py', (py * 100).toFixed(1) + '%');
+      card.style.setProperty('--ry', ((px - 0.5) * 4).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', ((0.5 - py) * 3.5).toFixed(2) + 'deg');
+    } else {
+      resetTilt();
+    }
+
+    /* 按钮磁吸 */
+    var btn = t.closest('.btn');
+    if (btn && !btn.disabled) {
+      if (btn !== magnetEl) { resetMagnet(); magnetEl = btn; }
+      var br = btn.getBoundingClientRect();
+      var dx = Math.max(-1, Math.min(1, (pointer.x - (br.left + br.width / 2)) / (br.width / 2)));
+      var dy = Math.max(-1, Math.min(1, (pointer.y - (br.top + br.height / 2)) / (br.height / 2)));
+      btn.classList.add('is-magnet');
+      btn.style.setProperty('--tx', (dx * 4).toFixed(2) + 'px');
+      btn.style.setProperty('--ty', (dy * 3).toFixed(2) + 'px');
+    } else {
+      resetMagnet();
+    }
+  }
+
+  if (finePointer && !reduceMotion) {
+    h5.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      h5.classList.add('has-pointer');
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.target = e.target;
+      if (!pointer.dirty) {
+        pointer.dirty = true;
+        requestAnimationFrame(applyPointer);
+      }
+    }, { passive: true });
+    h5.addEventListener('pointerleave', function () {
+      resetTilt();
+      resetMagnet();
+    });
+  }
+
+  /* 点击涟漪：鼠标与触控通用 */
+  stage.addEventListener('pointerdown', function (e) {
+    if (!e.target.closest) return;
+    var host = e.target.closest('.btn, .choice, .channel, .check, .perm, .ai-btns button');
+    if (!host || host.disabled) return;
+    var r = host.getBoundingClientRect();
+    var size = Math.max(r.width, r.height) * 2;
+    var span = document.createElement('span');
+    span.className = 'ripple';
+    span.style.width = size + 'px';
+    span.style.height = size + 'px';
+    span.style.left = (e.clientX - r.left - size / 2) + 'px';
+    span.style.top = (e.clientY - r.top - size / 2) + 'px';
+    host.appendChild(span);
+    span.addEventListener('animationend', function () { span.remove(); });
+    setTimeout(function () { if (span.parentNode) span.remove(); }, 800);
   });
 
   stage.addEventListener('click', function (e) {

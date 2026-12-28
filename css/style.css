@@ -44,7 +44,33 @@ body {
     radial-gradient(80% 55% at 100% 100%, rgba(18, 110, 96, 0.42), transparent 58%),
     linear-gradient(180deg, #07202c 0%, #051821 55%, #04121a 100%);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 30px 80px rgba(0, 0, 0, 0.55);
+  isolation: isolate;
 }
+/* 极光：缓慢漂移的柔和光斑，给毛玻璃提供可折射的底色 */
+.h5::before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 34% at 22% 18%, rgba(62, 230, 176, 0.16), transparent 70%),
+    radial-gradient(42% 36% at 82% 72%, rgba(56, 189, 248, 0.14), transparent 70%),
+    radial-gradient(30% 26% at 68% 12%, rgba(62, 230, 176, 0.08), transparent 70%);
+  animation: aurora 16s ease-in-out infinite alternate;
+}
+/* 跟随鼠标的柔光 */
+.h5::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 40%), rgba(62, 230, 176, 0.09), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.h5.has-pointer::after { opacity: 1; }
 
 /* ========== HUD ========== */
 .hud {
@@ -66,12 +92,28 @@ body {
 .hud.is-hidden { opacity: 0; pointer-events: none; }
 .progress { position: relative; height: 2px; background: rgba(255, 255, 255, 0.08); }
 .progress-bar {
+  position: relative;
   display: block;
   width: 0;
   height: 100%;
   background: var(--mint);
   transition: width 0.4s ease;
 }
+.progress-bar::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 8px rgba(62, 230, 176, 0.9);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.hud:not(.is-hidden) .progress-bar::after { opacity: 1; }
 .hud-row {
   position: relative;
   display: flex;
@@ -104,7 +146,7 @@ body {
 .sound-btn:focus-visible { outline: 2px solid #b7fbe6; outline-offset: 2px; }
 
 /* ========== 舞台与转场 ========== */
-.stage { position: absolute; inset: 0; }
+.stage { position: absolute; inset: 0; z-index: 1; }
 .screen {
   position: absolute;
   inset: 0;
@@ -158,6 +200,8 @@ body {
 }
 
 .btn {
+  position: relative;
+  overflow: hidden;
   appearance: none;
   border: none;
   font-family: inherit;
@@ -166,7 +210,19 @@ body {
   font-size: 15.5px;
   font-weight: 600;
   padding: 14px 36px;
-  transition: transform 0.12s ease, background 0.15s ease, opacity 0.2s ease;
+  transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.3, 1), background 0.15s ease, opacity 0.2s ease;
+}
+/* 主按钮扫光 */
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: translateX(-160%) skewX(-18deg);
+  pointer-events: none;
 }
 .btn-primary { background: var(--mint); color: #032019; }
 .btn-ghost {
@@ -186,7 +242,12 @@ body {
 .screen-cover > .emblem { margin-top: auto; }
 .screen-cover > .btn { margin-bottom: auto; }
 .emblem { width: 132px; height: 132px; margin-bottom: 18px; }
-.emblem svg { display: block; width: 100%; height: 100%; }
+.emblem svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(2px 0 0 rgba(56, 189, 248, 0.28)) drop-shadow(-2px 0 0 rgba(62, 230, 176, 0.24));
+}
 .emblem .check {
   stroke-dasharray: 80;
   stroke-dashoffset: 80;
@@ -247,6 +308,16 @@ body {
   padding-bottom: calc(40px + env(safe-area-inset-bottom));
 }
 .lv-tag { margin: 0 0 6px; font-size: 12.5px; color: var(--text-muted); }
+.lv-tag::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  border-radius: 2px;
+  background: var(--mint);
+  vertical-align: 1px;
+}
 .screen-level .h2 { font-size: 21px; }
 .screen-level .lead { margin: 0 0 16px; max-width: none; }
 
@@ -577,7 +648,7 @@ body {
 .screen-result > .poster-box { margin-bottom: auto; }
 .result-kicker { margin: 0 0 10px; font-size: 13px; color: var(--text-muted); }
 .score-ring { position: relative; width: 140px; height: 140px; margin: 2px 0 4px; flex: none; }
-.score-ring svg { display: block; width: 100%; height: 100%; }
+.score-ring svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 0 14px rgba(62, 230, 176, 0.16)); }
 .ring-track { fill: none; stroke: rgba(255, 255, 255, 0.1); stroke-width: 8; }
 .ring-fill {
   fill: none;
@@ -636,7 +707,88 @@ body {
 .result-actions { display: flex; gap: 10px; width: 100%; }
 .result-actions .btn { flex: 1; padding: 13px 10px; font-size: 15px; }
 
+/* ========== 材质与交互细节 ========== */
+/* 毛玻璃：卡片与顶部导航透出极光底色 */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .chat, .call-card, .principle, .choice, .channel, .check, .perm, .ai-card {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .hud::before {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* 标题流光：白字上缓缓扫过一道薄荷色高光 */
+.cover-title, .result-title {
+  background: linear-gradient(100deg, #f4fbfd 0%, #f4fbfd 42%, #9bf3da 50%, #8fd8fb 56%, #f4fbfd 64%, #f4fbfd 100%);
+  background-size: 240% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: titleSheen 7s ease-in-out infinite;
+}
+
+/* 点击涟漪 */
+.btn, .choice, .channel, .check, .perm, .ai-btns button { position: relative; overflow: hidden; }
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(0);
+  opacity: 0.9;
+  pointer-events: none;
+  animation: ripple 0.55s ease-out forwards;
+}
+.btn-primary .ripple { background: rgba(3, 32, 25, 0.2); }
+
+/* 卡片聚光灯 + 轻微倾斜（由 js 在精确指针设备上启用） */
+.tilt {
+  transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.3, 1), border-color 0.15s ease, background 0.15s ease, opacity 0.2s ease;
+}
+.tilt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(240px circle at var(--px, 50%) var(--py, 50%), rgba(62, 230, 176, 0.14), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.tilt.is-tilting {
+  transform: perspective(720px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-1px);
+  border-color: rgba(62, 230, 176, 0.32);
+  transition: transform 0.08s linear, border-color 0.15s ease, background 0.15s ease;
+}
+.tilt.is-tilting::before { opacity: 1; }
+
+/* 按钮磁吸 */
+.btn.is-magnet {
+  transition: transform 0.12s ease-out, background 0.15s ease;
+  transform: translate(var(--tx, 0), var(--ty, 0));
+}
+
+/* 悬停表现只在精确指针设备上启用 */
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover::after { transform: translateX(320%) skewX(-18deg); transition: transform 0.6s ease; }
+  .sound-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+}
+
 /* ========== 关键帧 ========== */
+@keyframes aurora {
+  0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+  100% { transform: translate3d(3%, 2%, 0) scale(1.08); }
+}
+@keyframes ripple {
+  to { transform: scale(1); opacity: 0; }
+}
+@keyframes titleSheen {
+  0%, 55% { background-position: 100% 0; }
+  85%, 100% { background-position: 0% 0; }
+}
 @keyframes drawCheck { to { stroke-dashoffset: 0; } }
 @keyframes pulse {
   0%, 100% { opacity: 0.45; }
