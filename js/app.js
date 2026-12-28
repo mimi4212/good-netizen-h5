@@ -75,7 +75,6 @@
     target.classList.add('is-active');
     target.scrollTop = 0;
     updateHud();
-    syncFx();
     if (name === 'l2') startCall();
     if (name === 'result') showResult();
   }
@@ -98,10 +97,9 @@
     var fb = $('[data-role="feedback"]', sec);
     fb.innerHTML =
       '<div class="feedback-card ' + (ok ? 'ok' : 'bad') + '">' +
-      '<span class="fb-icon">' + (ok ? '✓' : '!') + '</span>' +
-      '<div><strong>' + title + '</strong><p>' + text + '</p>' +
+      '<strong class="fb-title">' + title + '</strong><p>' + text + '</p>' +
       (tip ? '<p class="fb-tip">' + tip + '</p>' : '') +
-      '</div></div>';
+      '</div>';
     fb.hidden = false;
   }
 
@@ -109,15 +107,15 @@
   var L1 = {
     forward: {
       ok: false, score: 0,
-      title: '好心转发，却帮了倒忙 +0',
-      text: '你把消息转进了班级群，几分钟后群里炸开了锅。辅导员紧急辟谣：这是两年前的旧谣，自来水公司从未发布停水通知。',
-      tip: '转发前多问一句：谁说的？有官方来源吗？'
+      title: '直接转发 +0',
+      text: '消息被转进班级群，很快传遍了整个年级。随后辅导员辟谣：这是两年前的旧谣，自来水公司从未发布停水通知。',
+      tip: '转发前先看有没有官方来源，拿不准就先查证。'
     },
     verify: {
       ok: true, score: 20,
-      title: '先核实，再做决定 +20',
-      text: '你点开市自来水公司公众号，最新公告写着：网传“全市停水三天”为旧谣新传，请勿轻信。你把辟谣链接转回家族群，二舅默默撤回了消息。',
-      tip: '查证认准官方账号、官方网站，别把“群里说的”当依据。'
+      title: '核实后再决定 +20',
+      text: '市自来水公司公众号最新公告写明：网传“全市停水三天”为旧谣新传，请勿轻信。你把辟谣链接转回家庭群，二舅撤回了消息。',
+      tip: '查证认准官方账号和官方网站，群聊截图不能当依据。'
     }
   };
 
@@ -168,21 +166,21 @@
   var L2 = {
     code: {
       ok: false, score: 0,
-      title: '验证码一给，钱包就空 +0',
-      text: '几分钟后，你的支付账户在异地登录，绑定的银行卡被转走 3000 元。真正的客服永远不会向你索要短信验证码。',
-      tip: '验证码相当于临时密码，任何人索要都要拒绝。'
+      title: '泄露验证码 +0',
+      text: '几分钟后，你的支付账户在异地登录，绑定的银行卡被转走 3000 元。真正的客服不会向你索要短信验证码。',
+      tip: '验证码相当于临时密码，谁要都不能给。'
     },
     wechat: {
       ok: false, score: 0,
-      title: '脱离官方平台，正中圈套 +0',
-      text: '对方发来一个“退款链接”，要求你填写银行卡号和密码。你填完后，卡里的钱被分批转走，随后被对方拉黑。',
+      title: '私下加微信 +0',
+      text: '对方发来一个“退款链接”，让你填写银行卡号和密码。填完后卡里的钱被分批转走，随后被拉黑。',
       tip: '办理业务只走 App 内官方入口，不点陌生链接、不私下加好友。'
     },
     hangup: {
       ok: true, score: 20,
-      title: '挂断 + 官方核实，教科书式应对 +20',
-      text: '你挂断电话，打开 App 内的官方客服核实：平台不会以“取消会员”为由索要验证码，更没有所谓的自动扣费。你顺手举报了这个号码。',
-      tip: '遇到“客服”来电，先挂断，再通过官方 App 或官方热线回拨核实。'
+      title: '挂断并核实 +20',
+      text: '你挂断电话，打开 App 内官方客服核实：平台不会以“取消会员”为由索要验证码，也没有所谓自动扣费。随后你举报了这个号码。',
+      tip: '接到“客服”来电先挂断，再用官方 App 或官方热线回拨核实。'
     }
   };
 
@@ -259,8 +257,8 @@
     finishLevel(2, score);
 
     var ok = score > 0;
-    var title = score === 20 ? '不围观、不转发，你站对了边 +20'
-      : (score > 0 ? '方向对了，但还不够完整 +' + score : '跟着起哄，你也成了伤害的一部分 +0');
+    var title = score === 20 ? '处理得当 +20'
+      : (score > 0 ? '部分正确 +' + score : '做法不当 +0');
     var text = '未经同意传播他人照片、配上调侃文字做成表情包，可能侵犯肖像权、名誉权；在群里起哄、转发会加重伤害，情节严重的还可能构成网络欺凌。';
     var tip = '遇到身边人被网暴：不围观、不转发，私下关心，必要时陪同告诉老师或辅导员。';
     showFeedback(sec, ok, title, text, tip);
@@ -288,15 +286,15 @@
       sw.disabled = true;
       row.classList.add(good ? 'is-ok' : 'is-bad');
       if (good) score += C.l4.each;
-      mark.textContent = (item.need ? '必要' : '多余') + (good ? ' · 正确' : ' · 不当');
+      mark.textContent = good ? '设置正确' : (item.need ? '应开启' : '应关闭');
     });
     btn.hidden = true;
     finishLevel(3, score);
 
     var ok = score >= 12;
-    var title = score === 20 ? '最小必要，权限关得漂亮 +20' : '权限判断得分 +' + score;
-    var text = 'App 索取的权限应当与功能直接相关，遵循“最小必要”原则：相册用于上传照片、定位用于验证到校，是合理的；通讯录、短信、麦克风与打卡无关，应当关闭。';
-    var tip = '遇到非必要权限，选择“仅在使用时允许”或直接拒绝，定期检查已授权的权限。';
+    var title = score === 20 ? '设置合理 +20' : '设置得分 +' + score;
+    var text = 'App 索取的权限应与功能直接相关：相册用于上传照片、定位用于验证到校，是合理的；通讯录、短信、麦克风与打卡无关，应当关闭。';
+    var tip = '非必要权限选择“仅在使用时允许”或直接拒绝，定期检查已授权的权限。';
     showFeedback(sec, ok, title, text, tip);
     $('[data-role="next"]', sec).hidden = false;
   }
@@ -317,7 +315,7 @@
     });
     $('.ai-mark', card).textContent = right
       ? '判断正确 +' + C.l5.each
-      : '判断有误：这一做法应属「' + (ans === 1 ? '合规' : '违规') + '」';
+      : '判断有误：应属「' + (ans === 1 ? '合规' : '违规') + '」';
     state.l5[key] = right;
 
     if (Object.keys(state.l5).length < C.l5.items.length) {
@@ -330,9 +328,9 @@
     finishLevel(4, score);
 
     var ok = score >= 15;
-    var title = score === 20 ? '边界清晰，AI 用得明白 +20'
-      : (score > 0 ? '得分 +' + score + '，边界还要再清晰一点' : 'AI 不是挡箭牌 +0');
-    var text = 'AI 是辅助工具，不是“枪手”：辅助学习要如实说明，代写论文属于学术不端；AI 生成内容要按规定标注；用 AI 合成他人声音取乐，可能侵犯声音权、肖像权等人格权益。';
+    var title = score === 20 ? '判断全对 +20'
+      : (score > 0 ? '得分 +' + score : '判断有误 +0');
+    var text = 'AI 是辅助工具：辅助学习要如实说明，代写论文属于学术不端；AI 生成内容要按规定标注；用 AI 合成他人声音取乐，可能侵犯声音权、肖像权等人格权益。';
     var tip = '《人工智能生成合成内容标识办法》要求 AI 生成合成内容依法添加标识；使用 AI 不得侵害他人合法权益。';
     showFeedback(sec, ok, title, text, tip);
     $('[data-role="next"]', sec).hidden = false;
@@ -543,111 +541,6 @@
     updateHud();
   }
 
-  /* ================= 粒子背景 ================= */
-  var particles = [];
-
-  function initParticles(canvas) {
-    var p = {
-      canvas: canvas,
-      ctx: canvas.getContext('2d'),
-      dots: [],
-      w: 0,
-      h: 0,
-      active: false,
-      resize: null
-    };
-    p.resize = function () {
-      var rect = canvas.getBoundingClientRect();
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      p.w = rect.width;
-      p.h = rect.height;
-      canvas.width = Math.max(1, Math.round(rect.width * dpr));
-      canvas.height = Math.max(1, Math.round(rect.height * dpr));
-      p.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    p.resize();
-    for (var i = 0; i < 26; i++) {
-      p.dots.push({
-        x: Math.random(),
-        y: Math.random(),
-        vx: (Math.random() - 0.5) * 0.00005,
-        vy: (Math.random() - 0.5) * 0.00005,
-        r: 1 + Math.random() * 1.5
-      });
-    }
-    particles.push(p);
-    return p;
-  }
-
-  function drawParticles(p) {
-    var g = p.ctx;
-    var w = p.w;
-    var h = p.h;
-    if (!w || !h) return;
-    g.clearRect(0, 0, w, h);
-    var maxD = 120;
-    var i, j, dx, dy, d;
-    for (i = 0; i < p.dots.length; i++) {
-      var d1 = p.dots[i];
-      for (j = i + 1; j < p.dots.length; j++) {
-        var d2 = p.dots[j];
-        dx = (d1.x - d2.x) * w;
-        dy = (d1.y - d2.y) * h;
-        d = Math.sqrt(dx * dx + dy * dy);
-        if (d < maxD) {
-          g.strokeStyle = 'rgba(62,230,176,' + (0.16 * (1 - d / maxD)).toFixed(3) + ')';
-          g.lineWidth = 1;
-          g.beginPath();
-          g.moveTo(d1.x * w, d1.y * h);
-          g.lineTo(d2.x * w, d2.y * h);
-          g.stroke();
-        }
-      }
-    }
-    for (i = 0; i < p.dots.length; i++) {
-      var dot = p.dots[i];
-      g.fillStyle = 'rgba(126,240,208,0.5)';
-      g.beginPath();
-      g.arc(dot.x * w, dot.y * h, dot.r, 0, Math.PI * 2);
-      g.fill();
-    }
-  }
-
-  function stepParticles() {
-    particles.forEach(function (p) {
-      if (!p.active) return;
-      p.dots.forEach(function (d) {
-        d.x += d.vx;
-        d.y += d.vy;
-        if (d.x < 0) d.x += 1;
-        if (d.x > 1) d.x -= 1;
-        if (d.y < 0) d.y += 1;
-        if (d.y > 1) d.y -= 1;
-      });
-      drawParticles(p);
-    });
-    requestAnimationFrame(stepParticles);
-  }
-
-  var coverFx = initParticles(document.getElementById('fxCover'));
-  var resultFx = initParticles(document.getElementById('fxResult'));
-
-  function syncFx() {
-    coverFx.active = state.screen === 'cover';
-    resultFx.active = state.screen === 'result';
-    if (reduceMotion) {
-      if (coverFx.active) drawParticles(coverFx);
-      if (resultFx.active) drawParticles(resultFx);
-    }
-  }
-
-  window.addEventListener('resize', function () {
-    particles.forEach(function (p) {
-      p.resize();
-      if (reduceMotion && p.active) drawParticles(p);
-    });
-  });
-
   /* ================= 事件 ================= */
   document.addEventListener('pointerdown', function () { Sound.unlock(); }, { passive: true });
 
@@ -658,7 +551,17 @@
   });
 
   stage.addEventListener('click', function (e) {
-    var btn = e.target.closest ? e.target.closest('button') : null;
+    if (!e.target.closest) return;
+
+    /* 权限行整行可点 */
+    var permRow = e.target.closest('.perm');
+    if (permRow) {
+      var sw = $('.switch', permRow);
+      if (sw && !sw.disabled) toggleSwitch(sw);
+      return;
+    }
+
+    var btn = e.target.closest('button');
     if (!btn || btn.disabled) return;
 
     if (btn.id === 'startBtn') { Sound.play('click'); go('intro'); return; }
@@ -677,7 +580,6 @@
       return;
     }
     if (btn.classList.contains('check')) { toggleCheck(btn); return; }
-    if (btn.classList.contains('switch')) { toggleSwitch(btn); return; }
     if (btn.parentNode && btn.parentNode.classList.contains('ai-btns')) { answerL5(btn); return; }
   });
 
@@ -686,6 +588,4 @@
   ringFill.style.strokeDasharray = RING_C + ' ' + RING_C;
   ringFill.style.strokeDashoffset = RING_C;
   updateHud();
-  syncFx();
-  if (!reduceMotion) requestAnimationFrame(stepParticles);
 })();

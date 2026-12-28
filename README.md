@@ -30,7 +30,7 @@ good-netizen-h5/
 ├── js/content.js       # 关卡配置、答案、分值、称号（改内容先看这里）
 ├── js/audio.js         # Web Audio 合成音效
 ├── js/poster.js        # Canvas 成绩海报绘制
-├── js/app.js           # 转场、各关交互、计分、雷达、粒子背景
+├── js/app.js           # 转场、各关交互、计分、雷达
 └── README.md
 ```
 
