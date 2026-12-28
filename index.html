@@ -4,17 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#04121a">
-<title>争做校园好网民 · 互动答题</title>
+<title>争做校园好网民 · 清朗守护行动</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div class="h5" id="h5">
-  <div class="progress" aria-hidden="true"><span class="progress-bar" id="progressBar"></span></div>
 
-  <main class="deck" id="deck">
+  <!-- 顶部 HUD -->
+  <header class="hud" id="hud" aria-hidden="true">
+    <div class="progress"><span class="progress-bar" id="progressBar"></span></div>
+    <div class="hud-row">
+      <span class="hud-level" id="hudLevel">第 1 / 5 关</span>
+      <div class="hud-right">
+        <span class="hud-score"><i>清朗值</i><b id="hudScoreVal">0</b></span>
+        <button class="sound-btn" id="soundBtn" type="button" aria-label="关闭音效" aria-pressed="true">
+          <svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+          <svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-    <!-- 封面 -->
-    <section class="screen screen-cover" id="screenCover">
+  <main class="stage" id="stage">
+
+    <!-- ========== 封面 ========== -->
+    <section class="screen screen-cover is-active" data-screen="cover">
+      <canvas class="fx" id="fxCover" aria-hidden="true"></canvas>
       <div class="cover-glow" aria-hidden="true"></div>
       <p class="pill reveal" style="--i:0">网创梦工厂 · 互动 H5</p>
       <div class="emblem reveal" style="--i:1" aria-hidden="true">
@@ -42,20 +57,17 @@
         </svg>
       </div>
       <h1 class="cover-title reveal" style="--i:2">争做校园好网民</h1>
-      <p class="cover-sub reveal" style="--i:3">汇聚网络正能量 · 答题闯关</p>
-      <p class="cover-meta reveal" style="--i:4"><span>6 道题</span><i></i><span>约 2 分钟</span><i></i><span>附解析</span></p>
+      <p class="cover-sub reveal" style="--i:3">五关闯关 · 清朗守护行动</p>
+      <p class="cover-meta reveal" style="--i:4"><span>5 关情境</span><i></i><span>约 3 分钟</span><i></i><span>生成海报</span></p>
       <button class="btn btn-primary reveal" style="--i:5" id="startBtn" type="button">开始闯关</button>
-      <div class="swipe-hint reveal" style="--i:6" aria-hidden="true">
-        <span>上滑翻页</span>
-        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
+      <p class="cover-note reveal" style="--i:6">每一次转发、每一句评论，都在塑造我们共同的网络家园</p>
     </section>
 
-    <!-- 序章 -->
-    <section class="screen screen-intro" id="screenIntro">
+    <!-- ========== 序章 ========== -->
+    <section class="screen screen-intro" data-screen="intro">
       <p class="kicker reveal" style="--i:0">序 · 认识我们的网络空间</p>
       <h2 class="h2 reveal" style="--i:1">网络空间，也是我们的校园</h2>
-      <p class="lead reveal" style="--i:2">每一次转发、每一句评论、每一次点击，都在塑造我们共同的网络家园。</p>
+      <p class="lead reveal" style="--i:2">五道身边的情境关，五种上网时最常遇到的选择。守住清朗值，从每一次点击开始。</p>
       <ul class="principles">
         <li class="principle reveal" style="--i:3">
           <span class="p-icon" aria-hidden="true">
@@ -85,17 +97,202 @@
           </div>
         </li>
       </ul>
-      <div class="swipe-hint reveal" style="--i:6" aria-hidden="true">
-        <span>上滑开始答题</span>
-        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
+      <button class="btn btn-primary reveal" style="--i:6" type="button" data-role="to-l1">进入第一关</button>
     </section>
 
-    <!-- 答题屏由 js/app.js 注入 -->
+    <!-- ========== 第一关 · 谣言迷雾 ========== -->
+    <section class="screen screen-level" data-screen="l1" data-level="0">
+      <div class="lv-head reveal" style="--i:0">
+        <p class="kicker">第一关 · 谣言迷雾</p>
+        <h2 class="h2">家族群里的“紧急通知”</h2>
+        <p class="lead">晚上八点，家族群弹出一条消息，二舅还 @ 了所有人。</p>
+      </div>
+      <div class="chat reveal" style="--i:1">
+        <div class="chat-top"><span class="chat-dot"></span>幸福一家人（12）</div>
+        <div class="msg">
+          <span class="avatar">舅</span>
+          <div class="msg-body">
+            <span class="msg-name">二舅</span>
+            <p class="bubble">【紧急通知】自来水公司通知，今晚 10 点起全市停水三天！赶紧囤水，快转发给身边人！</p>
+          </div>
+        </div>
+        <div class="msg is-me">
+          <div class="msg-body">
+            <p class="bubble bubble-me">这条消息，该不该转？</p>
+          </div>
+        </div>
+      </div>
+      <div class="choices reveal" style="--i:2" data-role="l1-choices">
+        <button class="choice" type="button" data-act="forward"><span class="choice-t">转发到班级群</span><span class="choice-s">万一是真的呢，先转了再说</span></button>
+        <button class="choice" type="button" data-act="verify"><span class="choice-t">先核实一下</span><span class="choice-s">查清楚再决定要不要转</span></button>
+      </div>
+      <div class="panel" data-role="l1-verify" hidden>
+        <p class="panel-title">选择渠道查证</p>
+        <div class="channel-list">
+          <button class="channel" type="button" data-role="channel" data-ok="1"><span>市自来水公司公众号</span><em>官方发布</em></button>
+          <button class="channel" type="button" data-role="channel" data-ok="1"><span>学校后勤处官网</span><em>官方通知</em></button>
+          <button class="channel" type="button" data-role="channel" data-ok="0"><span>小区业主群</span><em>网友讨论</em></button>
+        </div>
+        <p class="panel-hint" data-role="l1-hint" aria-live="polite"></p>
+      </div>
+      <div class="feedback" data-role="feedback" aria-live="polite" hidden></div>
+      <button class="btn btn-primary btn-next" type="button" data-role="next" hidden>进入第二关</button>
+    </section>
 
-    <!-- 结果 -->
-    <section class="screen screen-result" id="screenResult">
-      <p class="kicker reveal" style="--i:0">闯关完成</p>
+    <!-- ========== 第二关 · 诈骗来电 ========== -->
+    <section class="screen screen-level" data-screen="l2" data-level="1">
+      <div class="lv-head reveal" style="--i:0">
+        <p class="kicker">第二关 · 诈骗来电</p>
+        <h2 class="h2">一通“客服”来电</h2>
+        <p class="lead">陌生号码打来，对方自称平台客服，语气很急。</p>
+      </div>
+      <div class="call-card reveal" style="--i:1">
+        <div class="call-top">
+          <span class="call-avatar">服</span>
+          <div class="call-who">
+            <strong>400-***-8899</strong>
+            <span class="call-state"><i class="call-dot"></i>通话中 <b id="callTimer">00:00</b></span>
+          </div>
+        </div>
+        <ul class="call-lines" id="callLines">
+          <li class="call-line">您好，这里是短视频平台官方客服。</li>
+          <li class="call-line">系统显示您误开了年度会员，今晚将自动扣费 800 元。</li>
+          <li class="call-line">您把收到的短信验证码告诉我，就能帮您取消。</li>
+        </ul>
+      </div>
+      <div class="choices reveal" style="--i:2" data-role="l2-choices">
+        <button class="choice" type="button" data-act="code"><span class="choice-t">把验证码告诉他</span></button>
+        <button class="choice" type="button" data-act="wechat"><span class="choice-t">加微信，让他帮忙办理</span></button>
+        <button class="choice" type="button" data-act="hangup"><span class="choice-t">挂断，并通过官方渠道核实</span></button>
+      </div>
+      <div class="feedback" data-role="feedback" aria-live="polite" hidden></div>
+      <button class="btn btn-primary btn-next" type="button" data-role="next" hidden>进入第三关</button>
+    </section>
+
+    <!-- ========== 第三关 · 键盘风暴 ========== -->
+    <section class="screen screen-level" data-screen="l3" data-level="2">
+      <div class="lv-head reveal" style="--i:0">
+        <p class="kicker">第三关 · 键盘风暴</p>
+        <h2 class="h2">群里传开了室友的“表情包”</h2>
+        <p class="lead">室友小周趴在课桌上睡着的照片，被配上字发进了年级群。</p>
+      </div>
+      <div class="chat reveal" style="--i:1">
+        <div class="chat-top"><span class="chat-dot"></span>2024 级年级群（286）</div>
+        <div class="msg">
+          <span class="avatar avatar-b">王</span>
+          <div class="msg-body">
+            <span class="msg-name">王同学</span>
+            <p class="bubble bubble-img">[图片：小周睡姿 + “早八已阵亡”]</p>
+          </div>
+        </div>
+        <div class="msg">
+          <span class="avatar avatar-c">李</span>
+          <div class="msg-body">
+            <span class="msg-name">李同学</span>
+            <p class="bubble">哈哈哈已存图，做成表情包了</p>
+          </div>
+        </div>
+        <div class="msg">
+          <span class="avatar avatar-d">赵</span>
+          <div class="msg-body">
+            <span class="msg-name">赵同学</span>
+            <p class="bubble">快发大群，让大家都看看</p>
+          </div>
+        </div>
+      </div>
+      <p class="q-line reveal" style="--i:2">作为知情同学，你会怎么做？<em>多选</em></p>
+      <div class="multi" data-role="l3-options">
+        <button class="check" type="button" data-k="a" aria-pressed="false"><span class="box"></span><span>私聊小周，问他是否需要帮助，并劝他保留证据</span></button>
+        <button class="check" type="button" data-k="b" aria-pressed="false"><span class="box"></span><span>把表情包转发给其他班的朋友一起乐</span></button>
+        <button class="check" type="button" data-k="c" aria-pressed="false"><span class="box"></span><span>在群里跟着发“哈哈哈”的表情起哄</span></button>
+        <button class="check" type="button" data-k="d" aria-pressed="false"><span class="box"></span><span>截图保存，必要时陪小周一起告诉辅导员</span></button>
+      </div>
+      <button class="btn btn-primary btn-next" type="button" data-role="l3-submit" disabled>确认做法</button>
+      <div class="feedback" data-role="feedback" aria-live="polite" hidden></div>
+      <button class="btn btn-primary btn-next" type="button" data-role="next" hidden>进入第四关</button>
+    </section>
+
+    <!-- ========== 第四关 · 隐私迷宫 ========== -->
+    <section class="screen screen-level" data-screen="l4" data-level="3">
+      <div class="lv-head reveal" style="--i:0">
+        <p class="kicker">第四关 · 隐私迷宫</p>
+        <h2 class="h2">打卡 App 要开哪些权限？</h2>
+        <p class="lead">社团让你用打卡 App 上传照片。打开必要的权限，关闭不必要的权限。</p>
+      </div>
+      <div class="perm-list" data-role="l4-list">
+        <div class="perm" data-k="album">
+          <span class="perm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 15.5l-4.5-4.5L6 20"/></svg></span>
+          <div class="perm-info"><strong>相册</strong><p>上传打卡照片</p></div>
+          <button class="switch" type="button" role="switch" aria-checked="false" aria-label="相册权限"><i></i></button>
+          <span class="perm-mark" aria-hidden="true"></span>
+        </div>
+        <div class="perm" data-k="location">
+          <span class="perm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <div class="perm-info"><strong>定位</strong><p>验证是否到校打卡</p></div>
+          <button class="switch" type="button" role="switch" aria-checked="false" aria-label="定位权限"><i></i></button>
+          <span class="perm-mark" aria-hidden="true"></span>
+        </div>
+        <div class="perm" data-k="contacts">
+          <span class="perm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c0-3.3 3.4-5.5 7.5-5.5s7.5 2.2 7.5 5.5"/></svg></span>
+          <div class="perm-info"><strong>通讯录</strong><p>邀请同学一起打卡</p></div>
+          <button class="switch" type="button" role="switch" aria-checked="false" aria-label="通讯录权限"><i></i></button>
+          <span class="perm-mark" aria-hidden="true"></span>
+        </div>
+        <div class="perm" data-k="sms">
+          <span class="perm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 3.5V16H6a2 2 0 0 1-2-2z"/><path d="M8.5 9h7M8.5 12h4.5"/></svg></span>
+          <div class="perm-info"><strong>短信</strong><p>自动发送邀请短信</p></div>
+          <button class="switch" type="button" role="switch" aria-checked="false" aria-label="短信权限"><i></i></button>
+          <span class="perm-mark" aria-hidden="true"></span>
+        </div>
+        <div class="perm" data-k="mic">
+          <span class="perm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg></span>
+          <div class="perm-info"><strong>麦克风</strong><p>打卡时录制语音</p></div>
+          <button class="switch" type="button" role="switch" aria-checked="false" aria-label="麦克风权限"><i></i></button>
+          <span class="perm-mark" aria-hidden="true"></span>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-next" type="button" data-role="l4-submit">确认权限设置</button>
+      <div class="feedback" data-role="feedback" aria-live="polite" hidden></div>
+      <button class="btn btn-primary btn-next" type="button" data-role="next" hidden>进入第五关</button>
+    </section>
+
+    <!-- ========== 第五关 · AI 与法治 ========== -->
+    <section class="screen screen-level" data-screen="l5" data-level="4">
+      <div class="lv-head reveal" style="--i:0">
+        <p class="kicker">第五关 · AI 与法治</p>
+        <h2 class="h2">这些 AI 用法，合规吗？</h2>
+        <p class="lead">AI 走进课堂和生活，但用错地方就可能越界。逐张判断。</p>
+      </div>
+      <div class="ai-list" data-role="l5-list">
+        <article class="ai-card" data-k="a" data-ans="1">
+          <p class="ai-text">用 AI 梳理论文思路、润色语句，并在作业中注明使用了 AI。</p>
+          <div class="ai-btns"><button type="button" data-v="1">合规</button><button type="button" data-v="0">违规</button></div>
+          <p class="ai-mark" aria-live="polite"></p>
+        </article>
+        <article class="ai-card" data-k="b" data-ans="0">
+          <p class="ai-text">用 AI 生成整篇课程论文，直接署上自己的名字提交。</p>
+          <div class="ai-btns"><button type="button" data-v="1">合规</button><button type="button" data-v="0">违规</button></div>
+          <p class="ai-mark" aria-live="polite"></p>
+        </article>
+        <article class="ai-card" data-k="c" data-ans="1">
+          <p class="ai-text">用 AI 生成社团海报插画，并按平台要求标注“AI 生成”。</p>
+          <div class="ai-btns"><button type="button" data-v="1">合规</button><button type="button" data-v="0">违规</button></div>
+          <p class="ai-mark" aria-live="polite"></p>
+        </article>
+        <article class="ai-card" data-k="d" data-ans="0">
+          <p class="ai-text">用 AI 合成同学的声音制作恶搞视频，发到群里取乐。</p>
+          <div class="ai-btns"><button type="button" data-v="1">合规</button><button type="button" data-v="0">违规</button></div>
+          <p class="ai-mark" aria-live="polite"></p>
+        </article>
+      </div>
+      <div class="feedback" data-role="feedback" aria-live="polite" hidden></div>
+      <button class="btn btn-primary btn-next" type="button" data-role="next" hidden>查看闯关结果</button>
+    </section>
+
+    <!-- ========== 结果 ========== -->
+    <section class="screen screen-result" data-screen="result">
+      <canvas class="fx" id="fxResult" aria-hidden="true"></canvas>
+      <p class="kicker reveal" style="--i:0">闯关完成 · 清朗值结算</p>
       <div class="score-ring reveal" style="--i:1">
         <svg viewBox="0 0 140 140" aria-hidden="true">
           <defs>
@@ -109,20 +306,29 @@
         </svg>
         <div class="score-text">
           <strong id="scoreNum">0</strong>
-          <span>答对题数</span>
+          <span>清朗值 / 100</span>
         </div>
       </div>
       <h2 class="result-title reveal" style="--i:2" id="resultTitle"></h2>
       <p class="result-desc reveal" style="--i:3" id="resultDesc"></p>
-      <div class="result-actions reveal" style="--i:4">
-        <button class="btn btn-primary" id="retryBtn" type="button">再测一次</button>
+      <div class="radar-wrap reveal" style="--i:4">
+        <svg class="radar" id="radarSvg" viewBox="0 0 240 206" role="img" aria-label="五维能力雷达图"></svg>
       </div>
-      <p class="result-tip reveal" style="--i:5">截图分享给同学，一起做校园好网民</p>
+      <div class="poster-box reveal" style="--i:5">
+        <img class="poster-img" id="posterImg" alt="清朗守护成绩海报" hidden>
+        <p class="poster-tip" id="posterTip">长按海报可保存到相册，或点击下方按钮下载</p>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="savePosterBtn" type="button">保存海报</button>
+          <button class="btn btn-ghost" id="retryBtn" type="button">再玩一次</button>
+        </div>
+      </div>
     </section>
 
   </main>
 </div>
-<script src="js/questions.js"></script>
+<script src="js/content.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/poster.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
